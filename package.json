@@ -17,7 +17,7 @@
 		"deploy": "netlify deploy --prod"
 	},
 	"dependencies": {
-		"firebase": "^10.14.1",
+		"firebase": "^13.5.1",
 		"lucide-svelte": "^0.467.0",
 		"postcss-functions": "^4.0.2",
 		"postcss-import": "^16.0.0",
