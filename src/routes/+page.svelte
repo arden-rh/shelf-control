@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { session } from '$lib/stores/session.stores';
-	import type { SessionState } from '$lib/types/session.types';
+	import { session } from '#lib/stores/session.stores';
+	import type { SessionState } from '#lib/types/session.types';
 
 	let loading: boolean = true;
 	let loggedIn: boolean = false;

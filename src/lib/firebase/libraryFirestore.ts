@@ -2,10 +2,10 @@
  * Library Functions
  *
  */
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { collection, deleteDoc, doc, getDocs, updateDoc, /* writeBatch */ } from 'firebase/firestore';
 import { db, initializeFirebase } from './firebase.client';
-import type { LibraryBookWithId } from '$lib/types/books.types';
+import type { LibraryBookWithId } from '#lib/types/books.types';
 
 /** Get User's Library Collection */
 export const getUserLibraryCollection = async (userId: string) => {

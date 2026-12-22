@@ -1,4 +1,4 @@
-import type { LoggedInUser } from '$lib/types/user.types';
+import type { LoggedInUser } from '#lib/types/user.types';
 
 export type SessionState = {
 	user: LoggedInUser | null;

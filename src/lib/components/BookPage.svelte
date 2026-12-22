@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/Toaster.svelte';
+	import { addToast } from '#lib/components/Toaster.svelte';
 	import { createDialog, melt } from '@melt-ui/svelte';
-	import { deleteLibraryBook } from '$lib/hooks/deleteLibraryBook.client';
-	import { editLibraryBook } from '$lib/hooks/editLibraryBook.client';
+	import { deleteLibraryBook } from '#lib/hooks/deleteLibraryBook.client';
+	import { editLibraryBook } from '#lib/hooks/editLibraryBook.client';
 	import { goto } from '$app/navigation';
 	import { writable } from 'svelte/store';
 	import {
 		addUniqueBookshelvesAndUpdateUser,
 		updateLibraryBookReadingStatus
-	} from '$lib/firebase/bookFirestore';
-	import { removeBookFromAllBooks } from '$lib/stores/books.stores';
+	} from '#lib/firebase/bookFirestore';
+	import { removeBookFromAllBooks } from '#lib/stores/books.stores';
 	import EditBookForm from './EditBookForm.svelte';
 	import EditBookshelvesForm from './EditBookshelvesForm.svelte';
-	import type { LibraryBookWithId } from '$lib/types/books.types';
-	import type { LoggedInUser } from '$lib/types/user.types';
+	import type { LibraryBookWithId } from '#lib/types/books.types';
+	import type { LoggedInUser } from '#lib/types/user.types';
 
 	export let book: LibraryBookWithId;
 	export let user: LoggedInUser | null = null;

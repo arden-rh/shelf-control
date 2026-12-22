@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { auth } from '$lib/firebase/firebase.client';
+	import { auth } from '#lib/firebase/firebase.client';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { session } from '$lib/stores/session.stores';
+	import { session } from '#lib/stores/session.stores';
 	import { signOut } from 'firebase/auth';
-	import { userStore } from '$lib/stores/user.stores';
-	import Toaster, { addToast } from '$lib/components/Toaster.svelte';
-	import type { AppUser } from '$lib/types/user.types';
+	import { userStore } from '#lib/stores/user.stores';
+	import Toaster, { addToast } from '#lib/components/Toaster.svelte';
+	import type { AppUser } from '#lib/types/user.types';
 	import type { LayoutData } from './$types';
-	import type { SessionState } from '$lib/types/session.types';
+	import type { SessionState } from '#lib/types/session.types';
 
 	export let data: LayoutData;
 

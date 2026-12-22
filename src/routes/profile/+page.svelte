@@ -1,22 +1,22 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/Toaster.svelte';
-	import { bookshelvesStore } from '$lib/stores/books.stores';
+	import { addToast } from '#lib/components/Toaster.svelte';
+	import { bookshelvesStore } from '#lib/stores/books.stores';
 	import { createDialog, melt } from '@melt-ui/svelte';
-	import { deleteUserAccount, getUserBookshelves } from '$lib/firebase/userFirestore';
-	import { favouriteBooksStore } from '$lib/stores/books.stores';
-	import { getBooksByBookshelf, getBooksByReadingStatus } from '$lib/firebase/bookFirestore';
+	import { deleteUserAccount, getUserBookshelves } from '#lib/firebase/userFirestore';
+	import { favouriteBooksStore } from '#lib/stores/books.stores';
+	import { getBooksByBookshelf, getBooksByReadingStatus } from '#lib/firebase/bookFirestore';
 	import { goto } from '$app/navigation';
 	import { onDestroy } from 'svelte';
-	import { session } from '$lib/stores/session.stores';
-	import { updateUser } from '$lib/firebase/userFirestore';
-	import { updateUserLibraryBookshelves } from '$lib/firebase/libraryFirestore';
-	import { userStore } from '$lib/stores/user.stores';
+	import { session } from '#lib/stores/session.stores';
+	import { updateUser } from '#lib/firebase/userFirestore';
+	import { updateUserLibraryBookshelves } from '#lib/firebase/libraryFirestore';
+	import { userStore } from '#lib/stores/user.stores';
 	import { writable } from 'svelte/store';
-	import EditBookshelvesForm from '$lib/components/EditBookshelvesForm.svelte';
-	import EditUserForm from '$lib/components/EditUserForm.svelte';
-	import type { AppUser, LoggedInUser } from '$lib/types/user.types';
-	import type { LibraryBookWithId } from '$lib/types/books.types';
-	import type { SessionState } from '$lib/types/session.types';
+	import EditBookshelvesForm from '#lib/components/EditBookshelvesForm.svelte';
+	import EditUserForm from '#lib/components/EditUserForm.svelte';
+	import type { AppUser, LoggedInUser } from '#lib/types/user.types';
+	import type { LibraryBookWithId } from '#lib/types/books.types';
+	import type { SessionState } from '#lib/types/session.types';
 
 	const selectedBook = writable({} as LibraryBookWithId);
 	let books: LibraryBookWithId[] = [];

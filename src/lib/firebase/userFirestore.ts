@@ -2,10 +2,10 @@
  * User Functions 
  * 
  */
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { db, initializeFirebase } from "./firebase.client";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
-import type { AppUser } from "$lib/types/user.types";
+import type { AppUser } from "#lib/types/user.types";
 
 /** Get User */
 export const getUser = async (userId: string) => {

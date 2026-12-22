@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { auth, db } from '$lib/firebase/firebase.client';
+	import { auth, db } from '#lib/firebase/firebase.client';
 	import { createUserWithEmailAndPassword } from 'firebase/auth';
 	import { doc, setDoc } from 'firebase/firestore';
 	import { goto } from '$app/navigation';
-	import { session } from '$lib/stores/session.stores';
-	import { userStore } from '$lib/stores/user.stores';
+	import { session } from '#lib/stores/session.stores';
+	import { userStore } from '#lib/stores/user.stores';
 	import { onMount } from 'svelte';
 
 	let email: string = '';

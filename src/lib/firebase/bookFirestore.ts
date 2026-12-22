@@ -12,10 +12,10 @@ import {
 	where,
 	writeBatch
 } from 'firebase/firestore';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { db, initializeFirebase } from './firebase.client';
 import { getUserLibraryCollection } from './libraryFirestore';
-import type { LibraryBookWithId } from '$lib/types/books.types';
+import type { LibraryBookWithId } from '#lib/types/books.types';
 
 /** Get One Library Book */
 export const getUserLibraryBook = async (userId: string, bookId: string) => {

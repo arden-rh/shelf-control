@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { addToast } from './Toaster.svelte';
-	import { allBookStore } from '$lib/stores/books.stores';
+	import { allBookStore } from '#lib/stores/books.stores';
 	import { createDialog, melt } from '@melt-ui/svelte';
-	import { getBooksByBookshelf, updateLibraryBookBookshelves } from '$lib/firebase/bookFirestore';
+	import { getBooksByBookshelf, updateLibraryBookBookshelves } from '#lib/firebase/bookFirestore';
 	import { goto } from '$app/navigation';
 	import { onDestroy } from 'svelte';
-	import { updateUserLibraryBookshelves } from '$lib/firebase/libraryFirestore';
+	import { updateUserLibraryBookshelves } from '#lib/firebase/libraryFirestore';
 	import { writable } from 'svelte/store';
-	import type { LoggedInUser } from '$lib/types/user.types';
-	import type { LibraryBookWithId } from '$lib/types/books.types';
+	import type { LoggedInUser } from '#lib/types/user.types';
+	import type { LibraryBookWithId } from '#lib/types/books.types';
 	import type { Writable } from 'svelte/store';
 
 	const currentBookshelfBooks = writable<LibraryBookWithId[]>([]);

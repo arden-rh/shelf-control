@@ -1,4 +1,4 @@
-import type { LibraryBookWithoutUserId } from "$lib/types/books.types";
+import type { LibraryBookWithoutUserId } from "#lib/types/books.types";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function toLibraryBook(source: any, manualBook?: boolean): LibraryBookWithoutUserId {

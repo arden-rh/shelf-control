@@ -1,6 +1,6 @@
 import { deleteDoc, doc } from 'firebase/firestore';
 import { FirebaseError } from '@firebase/util';
-import { getUserLibraryCollection } from '$lib/firebase/libraryFirestore';
+import { getUserLibraryCollection } from '#lib/firebase/libraryFirestore';
 import { writable } from 'svelte/store';
 
 export const errorMsg = writable<string | null>(null);
