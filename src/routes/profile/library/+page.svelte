@@ -1,58 +1,61 @@
 <script lang="ts">
 	import { createDialog, melt } from '@melt-ui/svelte';
-	import { getUserLibraryBook } from '$lib/firebase/bookFirestore';
+	import { getUserLibraryBook } from '#lib/firebase/bookFirestore';
 	import {
 		deleteUserLibrary,
 		getUserLibraryBooks,
 		updateUserLibraryBookshelves
-	} from '$lib/firebase/libraryFirestore';
-	import { addToast } from '$lib/components/Toaster.svelte';
-	import { allBookStore } from '$lib/stores/books.stores';
-	import { bookshelvesStore } from '$lib/stores/books.stores';
-	import { getUserBookshelves } from '$lib/firebase/userFirestore';
+	} from '#lib/firebase/libraryFirestore';
+	import { addToast } from '#lib/components/Toaster.svelte';
+	import { allBookStore } from '#lib/stores/books.stores';
+	import { bookshelvesStore } from '#lib/stores/books.stores';
+	import { getUserBookshelves } from '#lib/firebase/userFirestore';
 	import { onDestroy } from 'svelte';
-	import { page } from '$app/stores';
-	import { session } from '$lib/stores/session.stores';
-	import { userStore } from '$lib/stores/user.stores';
-	import BookPage from '$lib/components/BookPage.svelte';
-	import BookshelfPage from '$lib/components/BookshelfPage.svelte';
-	import EditBookshelvesForm from '$lib/components/EditBookshelvesForm.svelte';
-	import type { AppUser, LoggedInUser } from '$lib/types/user.types';
-	import type { LibraryBookWithId } from '$lib/types/books.types';
-	import type { SessionState } from '$lib/types/session.types';
+	import { page } from '$app/state';
+	import { session } from '#lib/stores/session.stores';
+	import { userStore } from '#lib/stores/user.stores';
+	import BookPage from '#lib/components/BookPage.svelte';
+	import BookshelfPage from '#lib/components/BookshelfPage.svelte';
+	import EditBookshelvesForm from '#lib/components/EditBookshelvesForm.svelte';
+	import type { AppUser, LoggedInUser } from '#lib/types/user.types';
+	import type { LibraryBookWithId } from '#lib/types/books.types';
+	import type { SessionState } from '#lib/types/session.types';
 
-	let appUser: AppUser | undefined;
-	let book: LibraryBookWithId | undefined;
-	let books: LibraryBookWithId[] = [];
-	let bookshelves: string[] = [];
-	let loading: boolean = true;
-	let user: LoggedInUser | null = null;
-	let editingBookshelves = false;
-	let deletingLibrary = false;
+	let appUser = $state<AppUser>();
+	let book = $state<LibraryBookWithId>();
+	let books = $state<LibraryBookWithId[]>([]);
+	let bookshelves = $state<string[]>([]);
+	let loading = $state(true);
+	let user = $state<LoggedInUser | null>(null);
+	let editingBookshelves = $state(false);
+	let deletingLibrary = $state(false);
+	let bookId = $derived(page.url.searchParams.get('bookId'));
+	let bookshelf = $derived(page.url.searchParams.get('bookshelf'));
+	let noQuery = $derived(
+		!page.url.searchParams.has('bookId') && !page.url.searchParams.has('bookshelf')
+	);
 
-	$: if (user?.uid) {
-		loadBooks(user.uid);
-	}
+	$effect(() => {
+		if (user?.uid) loadBooks(user.uid);
+	});
 
-	$: if (user && bookId) {
-		fetchBook();
-	}
+	$effect(() => {
+		if (user && bookId) fetchBook();
+	});
 
-	$: if (appUser) {
-		loading = true;
-		getAllBookshelves();
-	}
+	$effect(() => {
+		if (appUser) {
+			loading = true;
+			getAllBookshelves();
+		}
+	});
 
-	$: if (!$open) {
-		editingBookshelves = false;
-		deletingLibrary = false;
-	}
-
-	$: bookId = $page.url.searchParams.get('bookId');
-	$: bookshelf = $page.url.searchParams.get('bookshelf');
-	$: noQuery = !$page.url.searchParams.has('bookId') && !$page.url.searchParams.has('bookshelf');
-	$: bookshelves = $bookshelvesStore;
-	$: books = $allBookStore;
+	$effect(() => {
+		if (!$open) {
+			editingBookshelves = false;
+			deletingLibrary = false;
+		}
+	});
 
 	const {
 		elements: { trigger, portalled, overlay, content, title, description, close },
@@ -61,6 +64,10 @@
 
 	const unsubscribeBookStore = allBookStore.subscribe((current: LibraryBookWithId[]) => {
 		books = current;
+	});
+
+	const unsubscribeBookshelvesStore = bookshelvesStore.subscribe((current: string[]) => {
+		bookshelves = current;
 	});
 
 	const unsubscribeSession = session.subscribe((current: SessionState) => {
@@ -74,6 +81,7 @@
 
 	onDestroy(() => {
 		unsubscribeBookStore();
+		unsubscribeBookshelvesStore();
 		unsubscribeSession();
 		unsubscribeUserStore();
 	});
@@ -170,8 +178,7 @@
 			const response = await getUserBookshelves(appUser.uid);
 
 			if (response?.status === "success" && response.data) {
-				bookshelves = response.data;
-				bookshelvesStore.set(bookshelves);
+				bookshelvesStore.set(response.data);
 				loading = false;
 			}
 		}

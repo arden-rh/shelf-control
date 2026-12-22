@@ -1,8 +1,8 @@
 /** @type {import('./$types').LayoutLoad} */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { onAuthStateChanged } from 'firebase/auth';
-import { initializeFirebase, auth } from '$lib/firebase/firebase.client';
+import { initializeFirebase, auth } from '#lib/firebase/firebase.client';
 import '../app.pcss'
 
 export async function load({ url }) {

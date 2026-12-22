@@ -1,4 +1,4 @@
-import type { BooksResponse } from '$lib/types/books.types';
+import type { BooksResponse } from '#lib/types/books.types';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (context) => {

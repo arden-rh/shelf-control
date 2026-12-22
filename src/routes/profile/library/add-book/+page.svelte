@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/Toaster.svelte';
+	import { addToast } from '#lib/components/Toaster.svelte';
 	import { createDialog, melt } from '@melt-ui/svelte';
-	import { createLibraryBook } from '$lib/hooks/createLibraryBook.client';
+	import { createLibraryBook } from '#lib/hooks/createLibraryBook.client';
 	import { get, writable } from 'svelte/store';
 	import { goto } from '$app/navigation';
-	import { session } from '$lib/stores/session.stores';
-	import { toLibraryBook } from '$lib/utility/toLibraryBook';
-	import AddBookForm from '$lib/components/AddBookForm.svelte';
-	import type { LibraryBook, LibraryBookWithoutUserId, VolumeInfo } from '$lib/types/books.types';
-	import type { LoggedInUser } from '$lib/types/user.types';
+	import { session } from '#lib/stores/session.stores';
+	import { toLibraryBook } from '#lib/utility/toLibraryBook';
+	import AddBookForm from '#lib/components/AddBookForm.svelte';
+	import type { LibraryBook, LibraryBookWithoutUserId, VolumeInfo } from '#lib/types/books.types';
+	import type { LoggedInUser } from '#lib/types/user.types';
 	import type { PageData } from './$types';
-	import type { SessionState } from '$lib/types/session.types';
+	import type { SessionState } from '#lib/types/session.types';
 
 	const q = writable('');
 	const author = writable('');

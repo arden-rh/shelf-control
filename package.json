@@ -16,6 +16,9 @@
 		"predeploy": "npm run build",
 		"deploy": "netlify deploy --prod"
 	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"dependencies": {
 		"firebase": "^13.5.1",
 		"lucide-svelte": "^0.467.0",
@@ -30,6 +33,7 @@
 		"ajv": ">=8.18.0",
 		"brace-expansion": ">=2.0.3",
 		"defu": ">=6.1.5",
+		"glob": "^14.0.7",
 		"h3": ">=1.15.9",
 		"lodash": ">=4.18.0",
 		"minimatch": ">=9.0.7",
@@ -40,6 +44,9 @@
 		"svgo": ">=4.1.0",
 		"tar": ">=7.5.11",
 		"yaml": ">=2.8.3",
+		"eslint": {
+			"ajv": "^6.12.6"
+		},
 		"netlify-cli": {
 			"defu": ">=6.1.5",
 			"lodash": ">=4.18.0",
@@ -47,31 +54,34 @@
 		}
 	},
 	"devDependencies": {
+		"@eslint/js": "^9.39.5",
 		"@melt-ui/pp": "^0.3.2",
 		"@melt-ui/svelte": "^0.86.6",
 		"@playwright/test": "^1.56.1",
-		"@sveltejs/adapter-auto": "^3.1.1",
-		"@sveltejs/adapter-netlify": "^5.2.4",
-		"@sveltejs/kit": "^2.70.1",
+		"@sveltejs/adapter-auto": "^8.0.1",
+		"@sveltejs/adapter-netlify": "^7.0.1",
+		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
-		"@typescript-eslint/eslint-plugin": "^8.18.2",
-		"@typescript-eslint/parser": "^8.18.2",
+		"@tailwindcss/postcss": "^4.3.5",
+		"@typescript-eslint/eslint-plugin": "^8.77.0",
+		"@typescript-eslint/parser": "^8.77.0",
 		"autoprefixer": "^10.4.16",
 		"eslint": "^9.18.0",
 		"eslint-config-prettier": "^9.0.0",
 		"eslint-plugin-svelte": "^3.13.1",
-		"netlify-cli": "^27.13.0",
+		"globals": "^17.15.1",
+		"netlify-cli": "^27.17.0",
 		"npm-force-resolutions": "^0.0.10",
 		"postcss": "^8.4.33",
 		"postcss-load-config": "^5.0.2",
 		"prettier": "^3.0.0",
 		"prettier-plugin-svelte": "^3.3.0",
-		"prettier-plugin-tailwindcss": "^0.5.9",
+		"prettier-plugin-tailwindcss": "^0.8.1",
 		"svelte": "^5.56.1",
 		"svelte-check": "^4.1.1",
-		"tailwindcss": "^4.3.3",
+		"tailwindcss": "^4.3.5",
 		"tslib": "^2.4.1",
-		"typescript": "^5.0.0",
+		"typescript": "^6.0.3",
 		"vite": "^8.4.4",
 		"vitest": "^4.1.12"
 	},

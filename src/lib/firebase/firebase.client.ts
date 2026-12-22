@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { getAuth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { initializeApp, getApps } from 'firebase/app';

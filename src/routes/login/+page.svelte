@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { session } from '$lib/stores/session.stores';
-	import { userStore } from '$lib/stores/user.stores';
-	import { auth } from '$lib/firebase/firebase.client';
-	import { getUser } from '$lib/firebase/userFirestore';
+	import { session } from '#lib/stores/session.stores';
+	import { userStore } from '#lib/stores/user.stores';
+	import { auth } from '#lib/firebase/firebase.client';
+	import { getUser } from '#lib/firebase/userFirestore';
 	import { signInWithEmailAndPassword } from 'firebase/auth';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import type { UserCredential } from 'firebase/auth';
-	import { addToast } from '$lib/components/Toaster.svelte';
+	import { addToast } from '#lib/components/Toaster.svelte';
 
 	let email: string = '';
 	let password: string = '';
